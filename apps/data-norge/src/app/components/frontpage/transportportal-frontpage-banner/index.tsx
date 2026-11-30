@@ -1,10 +1,16 @@
 import React from "react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import cn from "classnames";
 
 import { Heading, Link } from "@digdir/designsystemet-react";
 import heroPhoto1 from "@fdk-frontend/images/transportportal/1.jpg";
 import heroPhoto2 from "@fdk-frontend/images/transportportal/2.jpg";
+import heroPhoto3 from "@fdk-frontend/images/transportportal/3.jpg";
+import heroPhoto4 from "@fdk-frontend/images/transportportal/4.jpg";
+import heroPhoto5 from "@fdk-frontend/images/transportportal/5.jpg";
+import heroPhoto6 from "@fdk-frontend/images/transportportal/6.jpg";
+import heroPhoto7 from "@fdk-frontend/images/transportportal/7.jpg";
+import heroPhoto8 from "@fdk-frontend/images/transportportal/8.jpg";
 import { interpolate, type Localization, type LocaleCodes } from "@fdk-frontend/localization";
 import { Profile } from "@fdk-frontend/types";
 import { ExternalLink, HeadingWithDivider, SearchInput, TransportportalPartnersLinklist } from "@fdk-frontend/ui";
@@ -18,7 +24,13 @@ type TransportportalFrontpageBannerProps = {
   profile?: Profile;
 };
 
-const backgroundImages = [
+type BackgroundImage = {
+  src: StaticImageData;
+  credit?: string;
+  creditHref?: string;
+};
+
+const backgroundImages: BackgroundImage[] = [
   {
     src: heroPhoto1,
     credit: "Bernd Dittrich",
@@ -28,6 +40,36 @@ const backgroundImages = [
     src: heroPhoto2,
     credit: "Stig Husby",
     creditHref: "https://unsplash.com/photos/a-long-road-with-a-mountain-in-the-background-3Gh8XAGvNwU",
+  },
+  {
+    src: heroPhoto3,
+    credit: "Knut Opeide",
+    creditHref: "https://www.vegvesen.no/",
+  },
+  {
+    src: heroPhoto4,
+    credit: "Bård Asle Nordbø",
+    creditHref: "https://www.vegvesen.no/",
+  },
+  {
+    src: heroPhoto5,
+    credit: "Henriette Erken Busterud",
+    creditHref: "https://www.vegvesen.no/",
+  },
+  {
+    src: heroPhoto6,
+    credit: "Bård Asle Nordbø",
+    creditHref: "https://www.vegvesen.no/",
+  },
+  {
+    src: heroPhoto7,
+    credit: "Bård Asle Nordbø",
+    creditHref: "https://www.vegvesen.no/",
+  },
+  {
+    src: heroPhoto8,
+    credit: "Knut Opeide",
+    creditHref: "https://www.vegvesen.no/",
   },
 ];
 
@@ -79,15 +121,17 @@ const TransportportalFrontpageBanner = ({
         </div>
       </div>
       <div className={styles.gradient} />
-      <p className={styles.attribution}>
-        {interpolate(dictionary.tp.photoBy, {
-          photographer: backgroundImage.creditHref ? (
-            <ExternalLink href={backgroundImage.creditHref}>{backgroundImage.credit}</ExternalLink>
-          ) : (
-            backgroundImage.credit
-          ),
-        })}
-      </p>
+      {backgroundImage.credit ? (
+        <p className={styles.attribution}>
+          {interpolate(dictionary.tp.photoBy, {
+            photographer: backgroundImage.creditHref ? (
+              <ExternalLink href={backgroundImage.creditHref}>{backgroundImage.credit}</ExternalLink>
+            ) : (
+              backgroundImage.credit
+            ),
+          })}
+        </p>
+      ) : null}
       <Image
         src={backgroundImage.src}
         alt=""
