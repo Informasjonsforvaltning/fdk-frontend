@@ -116,7 +116,7 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: commonurl
-                  key: FDK_LLM_SEARCH_BASE_URI
+                  key: FDK_LLM_SEARCH_HOST
             - name: FDK_SEARCH_SERVICE_BASE_URI
               valueFrom:
                 secretKeyRef:
