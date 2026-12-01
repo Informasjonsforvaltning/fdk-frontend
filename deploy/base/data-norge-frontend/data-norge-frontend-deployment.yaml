@@ -82,11 +82,21 @@ spec:
                 secretKeyRef:
                   name: commonurl
                   key: FDK_COMMUNITY_BASE_URI
+            - name: FDK_COMMUNITY_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: commonurl
+                  key: FDK_COMMUNITY_HOST
             - name: FDK_BASE_URI
               valueFrom:
                 secretKeyRef:
                   name: commonurl
                   key: FDK_BASE_URI
+            - name: REFERENCE_DATA_BASE_URI
+              valueFrom:
+                secretKeyRef:
+                  name: commonurl
+                  key: FDK_REFERENCE_DATA_BASE_URI
             - name: DATAJEGER_EMAIL_ADDRESS
               valueFrom:
                 secretKeyRef:
@@ -111,12 +121,12 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: commonurl
-                  key: FDK_SEARCH_SERVICE_BASE_URI
+                  key: FDK_SEARCH_SERVICE_HOST
             - name: FDK_RESOURCE_SERVICE_BASE_URI
               valueFrom:
                 secretKeyRef:
                   name: commonurl
-                  key: FDK_RESOURCE_SERVICE_BASE_URI
+                  key: FDK_RESOURCE_SERVICE_HOST
             - name: FDK_MQA_API_BASE_URI
               valueFrom:
                 secretKeyRef:
@@ -146,7 +156,7 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: commonurl
-                  key: ORGANIZATION_CATALOG_BASE_URI
+                  key: ORGANIZATION_CATALOG_HOST
             - name: TRANSPORTPORTAL_HOSTS
               value: "data.transportportal.no,transportportal.no"
             - name: DATA_NORGE_PUBLIC_ORIGIN
