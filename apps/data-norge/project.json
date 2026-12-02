@@ -6,19 +6,30 @@
   "tags": [],
   "targets": {
     "build": {
+      "description": "Builds the app (inferred next-build target) and packages the standalone server into dist/apps/data-norge for the Docker image.",
+      "executor": "nx:run-commands",
+      "dependsOn": ["next-build"],
       "defaultConfiguration": "production",
-      "executor": "@nx/next:build",
-      "options": {
-        "outputPath": "dist/apps/data-norge"
+      "configurations": {
+        "production": {}
       },
-      "outputs": ["{options.outputPath}"]
+      "options": {
+        "parallel": false,
+        "commands": [
+          "rm -rf dist/apps/data-norge",
+          "mkdir -p dist/apps",
+          "cp -R apps/data-norge/.next/standalone dist/apps/data-norge",
+          "mkdir -p dist/apps/data-norge/apps/data-norge/.next/static dist/apps/data-norge/apps/data-norge/public",
+          "cp -R apps/data-norge/.next/static/. dist/apps/data-norge/apps/data-norge/.next/static/",
+          "cp -R apps/data-norge/public/. dist/apps/data-norge/apps/data-norge/public/"
+        ]
+      },
+      "inputs": ["production", "^production"],
+      "outputs": ["{workspaceRoot}/dist/apps/data-norge"]
     },
     "dev": {
-      "executor": "@nx/next:server",
       "options": {
-        "buildTarget": "data-norge:build:development",
-        "port": 3000,
-        "dev": true
+        "port": 3000
       },
       "configurations": {
         "e2e": {}

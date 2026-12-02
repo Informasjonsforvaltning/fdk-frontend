@@ -44,7 +44,7 @@
   "plugins": [
     {
       "options": {
-        "buildTargetName": "build",
+        "buildTargetName": "next-build",
         "devTargetName": "dev",
         "serveStaticTargetName": "serve-static",
         "startTargetName": "start"
@@ -90,5 +90,8 @@
       "inputs": ["default", "^production", "{workspaceRoot}/jest.preset.js"]
     }
   },
-  "analytics": false
+  "analytics": false,
+  "affected": {
+    "legacy": true
+  }
 }

@@ -1,7 +1,5 @@
 //@ts-check
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires, @typescript-eslint/no-require-imports
-const { composePlugins, withNx } = require("@nx/next");
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const createMDX = require("@next/mdx");
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -16,6 +14,10 @@ dotenv.config({ path: path.join(rootDir, ".env.local"), override: true });
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Self-contained server for the Docker image. The `build` target copies it to dist/apps/data-norge.
+  output: "standalone",
+  // Trace dependencies from the monorepo root so workspace libraries and hoisted packages are included.
+  outputFileTracingRoot: rootDir,
   // Configure `pageExtensions` to include markdown and MDX files
   pageExtensions: ["js", "jsx", "ts", "tsx"],
   // Force bundling to avoid Turbopack external module hash issues in Docker
@@ -145,10 +147,4 @@ const withMDX = createMDX({
   // Add markdown plugins here, as desired
 });
 
-const plugins = [
-  // Add more Next.js plugins to this list if needed.
-  withNx,
-  withMDX,
-];
-
-module.exports = composePlugins(...plugins)(nextConfig);
+module.exports = withMDX(nextConfig);
