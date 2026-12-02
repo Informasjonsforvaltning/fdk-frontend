@@ -1,4 +1,4 @@
-const { FDK_COMMUNITY_BASE_URI } = process.env;
+const { FDK_COMMUNITY_HOST } = process.env;
 
 export const getCommunityPosts = async (datasetId: string) => {
   const searchParams = new URLSearchParams();
@@ -7,7 +7,7 @@ export const getCommunityPosts = async (datasetId: string) => {
   searchParams.set("sortBy", "topic.lastposttime");
   searchParams.set("sortDirection", "desc");
 
-  const uri = `${FDK_COMMUNITY_BASE_URI}/api/search?${searchParams}`;
+  const uri = `${FDK_COMMUNITY_HOST}/api/search?${searchParams}`;
 
   return await fetch(uri, {
     method: "GET",
@@ -21,7 +21,7 @@ export const getCommunityPosts = async (datasetId: string) => {
 };
 
 export const getCommunityTopic = async (topicId: string) => {
-  const uri = `${FDK_COMMUNITY_BASE_URI}/api/topic/${topicId}`;
+  const uri = `${FDK_COMMUNITY_HOST}/api/topic/${topicId}`;
   return await fetch(uri, {
     method: "GET",
     headers: {

@@ -20,12 +20,12 @@ export const getResource = async <T>(uri: string): Promise<T> =>
   });
 
 export const getDataset = async (datasetId: string): Promise<DatasetWithIdentifier> => {
-  const uri = `${FDK_RESOURCE_SERVICE_BASE_URI}/datasets/${datasetId}`;
+  const uri = `${FDK_RESOURCE_SERVICE_BASE_URI}/v1/datasets/${datasetId}`;
   return getResource<DatasetWithIdentifier>(uri);
 };
 
 export const getApi = async (apiId: string): Promise<DataService> => {
-  const uri = `${FDK_RESOURCE_SERVICE_BASE_URI}/data-services/${apiId}`;
+  const uri = `${FDK_RESOURCE_SERVICE_BASE_URI}/v1/data-services/${apiId}`;
   return getResource<DataService>(uri);
 };
 
@@ -45,11 +45,11 @@ export const getApis = async (apiIds: string[]): Promise<DataService[]> => {
 };
 
 export const getService = async (serviceId: string): Promise<PublicService> => {
-  const uri = `${FDK_RESOURCE_SERVICE_BASE_URI}/services/${serviceId}`;
+  const uri = `${FDK_RESOURCE_SERVICE_BASE_URI}/v1/services/${serviceId}`;
   return getResource<PublicService>(uri);
 };
 
 export const getInformationModel = async (informationModelId: string): Promise<InformationModel> => {
-  const uri = `${FDK_RESOURCE_SERVICE_BASE_URI}/information-models/${informationModelId}`;
+  const uri = `${FDK_RESOURCE_SERVICE_BASE_URI}/v1/information-models/${informationModelId}`;
   return getResource<InformationModel>(uri);
 };

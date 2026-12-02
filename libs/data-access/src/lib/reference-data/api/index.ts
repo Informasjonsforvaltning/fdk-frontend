@@ -1,6 +1,6 @@
 import { LanguageCodes, type TextLanguage } from "@fellesdatakatalog/types";
 
-const { FDK_BASE_URI } = process.env;
+const { REFERENCE_DATA_BASE_URI } = process.env;
 
 export type DataThemeLabel = {
   en: string;
@@ -140,7 +140,7 @@ export const findReferenceDataByUris = async (
 ): Promise<ReferenceDataSearchHit[]> => {
   if (uris.length === 0 || types.length === 0) return [];
 
-  const response = await fetch(`${FDK_BASE_URI}/reference-data/graphql`, {
+  const response = await fetch(`${REFERENCE_DATA_BASE_URI}/reference-data/graphql`, {
     method: "POST",
     headers: {
       Accept: "application/json",
@@ -168,7 +168,7 @@ export const findReferenceDataByUris = async (
 };
 
 export const getDataThemes = async (): Promise<DataThemesResponse> => {
-  const response = await fetch(`${FDK_BASE_URI}/reference-data/eu/data-themes`, {
+  const response = await fetch(`${REFERENCE_DATA_BASE_URI}/reference-data/eu/data-themes`, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -182,7 +182,7 @@ export const getDataThemes = async (): Promise<DataThemesResponse> => {
 };
 
 export const getLosThemesAndWords = async (): Promise<LosThemesAndWordsResponse> => {
-  const response = await fetch(`${FDK_BASE_URI}/reference-data/los/themes-and-words`, {
+  const response = await fetch(`${REFERENCE_DATA_BASE_URI}/reference-data/los/themes-and-words`, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -226,7 +226,7 @@ const parseDatasetTypes = (value: unknown, key: string): DatasetType[] => {
 };
 
 const fetchDatasetTypes = async (path: string, key: string): Promise<DatasetType[]> => {
-  const response = await fetch(`${FDK_BASE_URI}/reference-data/${path}`, {
+  const response = await fetch(`${REFERENCE_DATA_BASE_URI}/reference-data/${path}`, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -271,7 +271,7 @@ const parseAccessRightsResponse = (value: unknown): AccessRightsResponse => {
 };
 
 export const getAccessRights = async (): Promise<AccessRightsResponse> => {
-  const response = await fetch(`${FDK_BASE_URI}/reference-data/eu/access-rights`, {
+  const response = await fetch(`${REFERENCE_DATA_BASE_URI}/reference-data/eu/access-rights`, {
     method: "GET",
     headers: {
       Accept: "application/json",
