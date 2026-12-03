@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import Markdown from ".";
+import { Markdown } from "@fellesdatakatalog/ui";
 import Article from "../article";
 import Box from "../box";
 

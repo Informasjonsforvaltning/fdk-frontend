@@ -204,8 +204,7 @@ const GeneralDetails = ({ dataset, locale, dictionary, metadataScore, profile, b
             <InputWithCopyButton
               value={dataset.uri}
               inputLabel="uri"
-              copyLabel={dictionary.details.general.copyButton[0]}
-              copiedLabel={dictionary.details.general.copyButton[1]}
+              locale={locale}
             />
           </Hstack>
         </dd>

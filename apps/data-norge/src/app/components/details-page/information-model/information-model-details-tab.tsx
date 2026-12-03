@@ -383,8 +383,7 @@ export default function InformationModelDetailsTab({
               <InputWithCopyButton
                 value={resource.uri}
                 inputLabel="uri"
-                copyLabel={dictionary.details.general.copyButton[0]}
-                copiedLabel={dictionary.details.general.copyButton[1]}
+                locale={locale}
               />
             </Hstack>
           </dd>

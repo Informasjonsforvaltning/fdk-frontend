@@ -1,7 +1,8 @@
 // eslint-disable-next-line
 import { Paragraph, Heading, Alert, Link, Button } from "@digdir/designsystemet-react";
 import { getLocalization, type LocaleCodes } from "@fdk-frontend/localization";
-import { Hstack, VStack, BackButton, Markdown } from "@fdk-frontend/ui";
+import { Hstack, VStack, BackButton } from "@fdk-frontend/ui";
+import { Markdown } from "@fellesdatakatalog/ui";
 import { getProfile } from "@fdk-frontend/utils/server";
 import { getSite } from "../../../utils/site";
 import { parseHttpUrl } from "@fdk-frontend/utils";
@@ -49,7 +50,7 @@ const LeavingGatewayPage = async (props: LeavingGatewayPageProps) => {
           </div>
         </VStack>
         <Alert data-size="sm">
-          <Markdown>{alertText}</Markdown>
+          <Markdown locale={lang}>{alertText}</Markdown>
         </Alert>
         <Hstack>
           <BackButton

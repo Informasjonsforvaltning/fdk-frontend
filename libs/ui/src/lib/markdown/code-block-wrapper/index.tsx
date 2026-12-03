@@ -10,22 +10,14 @@ type CodeBlockWrapperProps = SyntaxHighlighterProps & {
   locale: LocaleCodes;
 };
 
-const copyLabels: Record<LocaleCodes, { copy: string; copied: string }> = {
-  nb: { copy: "Kopier", copied: "Kopiert!" },
-  nn: { copy: "Kopier", copied: "Kopiert!" },
-  en: { copy: "Copy", copied: "Copied!" },
-};
-
 const CodeBlockWrapper = ({ locale, children, ...rest }: CodeBlockWrapperProps) => {
   const codeString = typeof children === "string" ? children : String(children);
-  const labels = copyLabels[locale] || copyLabels.en;
 
   return (
     <div className={styles.wrapper}>
       <div className={styles.copyButton}>
         <CopyButton
-          copyLabel={labels.copy}
-          copiedLabel={labels.copied}
+          locale={locale}
           copyOnClick={codeString}
           data-color-scheme="dark"
           icon

@@ -7,7 +7,6 @@ import { formatIsoDuration, getSlug, printLocaleValue, sumArrayLengths } from "@
 import {
   Badge,
   Breadcrumbs,
-  Markdown,
   Article,
   ScrollShadows,
   ExpandableContent,
@@ -24,6 +23,7 @@ import {
   TagLink,
   UnpublishedTag,
 } from "@fdk-frontend/ui";
+import { Markdown } from "@fellesdatakatalog/ui";
 import { Card, Heading, Tabs, TabsList, TabsTab, TabsPanel, Button, Link, Tag } from "@digdir/designsystemet-react";
 import MetadataTab from "../metadata-tab";
 import CommunityTab from "../community-tab";
@@ -661,8 +661,7 @@ export default function ServiceDetailsPage(props: ServiceDetailsPageType) {
                   <InputWithCopyButton
                     value={service.uri}
                     inputLabel="uri"
-                    copyLabel={dictionaries.detailsPage.details.general.copyButton[0]}
-                    copiedLabel={dictionaries.detailsPage.details.general.copyButton[1]}
+                    locale={locale}
                   />
                 </Hstack>
               </dd>

@@ -1,20 +1,19 @@
 import React from "react";
 import { Textfield } from "@digdir/designsystemet-react";
 import { CopyButton } from "@fellesdatakatalog/ui";
+import { type LocaleCodes } from "@fdk-frontend/localization";
 import styles from "./styles.module.scss";
 
 type InputWithCopyButtonProps = {
   value: string;
   inputLabel: string;
-  copyLabel: string;
-  copiedLabel: string;
+  locale: LocaleCodes;
 };
 
 const InputWithCopyButton = ({
   value,
   inputLabel,
-  copyLabel,
-  copiedLabel,
+  locale,
   ...props
 }: InputWithCopyButtonProps & React.HTMLAttributes<HTMLDivElement>) => {
   return (
@@ -30,8 +29,7 @@ const InputWithCopyButton = ({
       />
       <CopyButton
         className={styles.button}
-        copyLabel={copyLabel}
-        copiedLabel={copiedLabel}
+        locale={locale}
         copyOnClick={value}
         icon
       />
