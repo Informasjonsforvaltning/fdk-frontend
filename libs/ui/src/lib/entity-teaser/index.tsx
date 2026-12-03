@@ -12,7 +12,7 @@ import {
   Skeleton,
   Tooltip,
 } from "@digdir/designsystemet-react";
-import { TagList, HStack } from "@fellesdatakatalog/ui";
+import { TagList, HStack, markdownToPlainText } from "@fellesdatakatalog/ui";
 import { AccessRightsCodes, EntityType, type SearchObject } from "@fellesdatakatalog/types";
 import AccessLevelTag from "../access-level-tag";
 import {
@@ -33,7 +33,6 @@ import { OrgLogo } from "../org-logo";
 import styles from "./styles.module.scss";
 import { getLocalization, type LocaleCodes } from "@fdk-frontend/localization";
 import { SparklesFillIcon } from "@navikt/aksel-icons";
-import { markdownToPlainText } from "../markdown/to-plain-text";
 
 const DESCRIPTION_PREVIEW_LENGTH = 500;
 

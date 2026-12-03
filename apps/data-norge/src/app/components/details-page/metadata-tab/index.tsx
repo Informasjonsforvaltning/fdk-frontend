@@ -109,8 +109,7 @@ const MetadataTab = ({
         <InputWithCopyButton
           value={uri}
           inputLabel={dictionary.rdf.inputLabel}
-          copyLabel={dictionary.rdf.copyButton.at(0)}
-          copiedLabel={dictionary.rdf.copyButton.at(1)}
+          locale={locale}
         />
         <div className={styles.toolbar}>
           <ToggleGroup
@@ -127,8 +126,7 @@ const MetadataTab = ({
       <div className={cn(styles.content, styles.article)}>
         <div className={styles.copyButton}>
           <CopyButton
-            copyLabel={dictionary.rdf.copyButton.at(0)}
-            copiedLabel={dictionary.rdf.copyButton.at(1)}
+            locale={locale}
             copyOnClick={source}
             data-color-scheme="dark"
             icon

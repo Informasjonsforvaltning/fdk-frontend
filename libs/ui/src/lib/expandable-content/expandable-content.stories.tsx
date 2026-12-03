@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import ExpandableContent from ".";
 import Box from "../box";
-import Markdown from "../markdown";
+import { Markdown } from "@fellesdatakatalog/ui";
 
 const markdown = `
 # Heading 1

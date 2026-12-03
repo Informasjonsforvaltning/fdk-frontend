@@ -1,41 +1,4 @@
-import React from "react";
-import ReactMarkdown from "react-markdown";
-import { i18n, type LocaleCodes } from "@fdk-frontend/localization";
-import remarkGfm from "remark-gfm";
-import { mdxComponents } from "./components";
-
-export { markdownToPlainText } from "./to-plain-text";
-
-export const defaultAllowedElements = [
-  "p",
-  "h1",
-  "h2",
-  "h3",
-  "h4",
-  "h5",
-  "h6",
-  "blockquote",
-  "pre",
-  "code",
-  "ul",
-  "ol",
-  "li",
-  "hr",
-  "table",
-  "thead",
-  "tbody",
-  "tr",
-  "th",
-  "td",
-  "a",
-  "strong",
-  "em",
-  "img",
-  "br",
-  "del",
-  "span",
-];
-
+/** Description markdown that sits under a page heading, so headings in the text are dropped. */
 export const noHeadings = [
   "p",
   "blockquote",
@@ -59,32 +22,3 @@ export const noHeadings = [
   "del",
   "span",
 ];
-
-export type MarkdownProps = {
-  locale?: LocaleCodes;
-  className?: string;
-  children?: string;
-  allowedElements?: string[];
-  components?: any;
-};
-
-const Markdown = ({
-  allowedElements = defaultAllowedElements,
-  components = {},
-  locale = i18n.defaultLocale,
-  ...rest
-}: MarkdownProps) => {
-  return (
-    <ReactMarkdown
-      allowedElements={allowedElements}
-      remarkPlugins={[remarkGfm]}
-      components={{
-        ...mdxComponents({ locale }),
-        ...components,
-      }}
-      {...rest}
-    />
-  );
-};
-
-export default Markdown;

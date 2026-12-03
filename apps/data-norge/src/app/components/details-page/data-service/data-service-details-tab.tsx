@@ -317,8 +317,7 @@ export default function DataServiceDetailsTab({ resource, locale, dictionary }: 
               <InputWithCopyButton
                 value={resource.uri}
                 inputLabel="uri"
-                copyLabel={dictionary.details.general.copyButton[0]}
-                copiedLabel={dictionary.details.general.copyButton[1]}
+                locale={locale}
               />
             </Hstack>
           </dd>

@@ -2,7 +2,6 @@ import React from "react";
 import { type LocaleCodes, type Localization } from "@fdk-frontend/localization";
 import { type DataService } from "@fellesdatakatalog/types";
 import {
-  Markdown,
   Box,
   ExternalLink,
   ExpandableContent,
@@ -12,6 +11,7 @@ import {
   Article,
   noHeadings,
 } from "@fdk-frontend/ui";
+import { Markdown } from "@fellesdatakatalog/ui";
 import { printLocaleValue } from "@fdk-frontend/utils";
 import detailsPageStyles from "../../../details-page.module.scss";
 import distStyles from "../../distributions.module.scss";

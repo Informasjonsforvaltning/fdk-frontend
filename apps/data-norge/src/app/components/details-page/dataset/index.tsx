@@ -16,7 +16,6 @@ import {
   Badge,
   Breadcrumbs,
   BrandDivider,
-  Markdown,
   Article,
   ScrollShadows,
   ExpandableContent,
@@ -25,6 +24,7 @@ import {
   ResourceNotAvailableNotice,
   ExternalLink,
 } from "@fdk-frontend/ui";
+import { Markdown } from "@fellesdatakatalog/ui";
 import { accessRequestWhiteList } from "@fdk-frontend/utils/access-request";
 import { Card, Heading, Tabs, TabsList, TabsTab, TabsPanel } from "@digdir/designsystemet-react";
 import Distributions from "../distributions";

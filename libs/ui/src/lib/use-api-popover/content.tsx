@@ -54,8 +54,7 @@ const UseApiPopoverContent = ({
               <InputWithCopyButton
                 value={url}
                 inputLabel={dictionary.useApiPopover.endpointLabel}
-                copyLabel={dictionary.details.general.copyButton[0]}
-                copiedLabel={dictionary.details.general.copyButton[1]}
+                locale={locale}
               />
               {hasFormats && <ApiTags api={dataService} />}
             </li>
