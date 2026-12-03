@@ -9,7 +9,7 @@ import { getTreeSearchState, type TreeSearchState } from "../../filter-search";
 import { type AggregationKeyCount } from "../../types";
 import styles from "../../search-form.module.scss";
 import { formatLosThemeCheckboxLabel, formatLosThemeLabel, type LosThemeLabelMap } from "./labels";
-import { isLosThemeSelected } from "./selection";
+import { hasSelectedLosThemeDescendant, isLosThemeSelected } from "./selection";
 import { MAX_LOS_THEME_DEPTH } from "./types";
 import { enrichLosThemeAggregationWithSelection, getLosThemeChildren, getLosThemeParent } from "./tree";
 import { useSyncedLosThemeSelection } from "./use-synced-selection";
@@ -55,6 +55,7 @@ const LosThemeTreeLevel = ({
           <Checkbox
             label={formatLosThemeCheckboxLabel(key, count, selected, labels)}
             checked={isLosThemeSelected(key, selected)}
+            data-indeterminate={hasSelectedLosThemeDescendant(key, selected)}
             onChange={(e) => onToggle(key, e.target.checked)}
           />
           {isExpanded(key) && (

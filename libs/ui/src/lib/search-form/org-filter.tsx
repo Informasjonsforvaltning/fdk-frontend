@@ -12,6 +12,7 @@ import {
   formatOrgPathLabel,
   getOrgPathChildren,
   getOrgPathParent,
+  hasSelectedOrgPathDescendant,
   isOrgPathSelected,
   MAX_ORG_PATH_DEPTH,
   useOrgPathLabels,
@@ -64,6 +65,7 @@ const OrgPathLevel = ({
           <Checkbox
             label={formatOrgPathCheckboxLabel(key, count, selected, labels, orgTypes)}
             checked={isOrgPathSelected(key, selected)}
+            data-indeterminate={hasSelectedOrgPathDescendant(key, selected)}
             onChange={(e) => onToggle(key, e.target.checked)}
           />
           {isExpanded(key) && (
