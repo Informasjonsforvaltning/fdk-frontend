@@ -1,7 +1,8 @@
 import { type Localization, type LocaleCodes } from "@fdk-frontend/localization";
 import { type InformationModel } from "@fellesdatakatalog/types";
 import { printLocaleValue } from "@fdk-frontend/utils";
-import { Markdown, Article, PlaceholderBox, noHeadings } from "@fdk-frontend/ui";
+import { Article, PlaceholderBox, noHeadings } from "@fdk-frontend/ui";
+import { Markdown } from "@fellesdatakatalog/ui";
 import { Heading, Card } from "@digdir/designsystemet-react";
 import styles from "../details-page.module.scss";
 

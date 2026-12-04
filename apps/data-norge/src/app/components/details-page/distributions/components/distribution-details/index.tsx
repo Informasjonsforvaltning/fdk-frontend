@@ -3,7 +3,6 @@ import { type LocaleCodes, type Localization } from "@fdk-frontend/localization"
 import { printLocaleValue } from "@fdk-frontend/utils";
 import { type Distribution, type SearchObject } from "@fellesdatakatalog/types";
 import {
-  Markdown,
   Box,
   ExpandableContent,
   PlaceholderText,
@@ -16,6 +15,7 @@ import {
   noHeadings,
   InternalLink,
 } from "@fdk-frontend/ui";
+import { Markdown } from "@fellesdatakatalog/ui";
 import distStyles from "../../distributions.module.scss";
 import { type Profile } from "@fdk-frontend/types";
 import StandardItem from "../../../standard-item";

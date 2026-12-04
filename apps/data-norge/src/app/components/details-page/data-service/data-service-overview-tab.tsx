@@ -3,7 +3,6 @@ import { type Profile } from "@fdk-frontend/types";
 import { type DataService, type SearchObject } from "@fellesdatakatalog/types";
 import { printLocaleValue } from "@fdk-frontend/utils";
 import {
-  Markdown,
   Article,
   PlaceholderBox,
   PlaceholderText,
@@ -15,6 +14,7 @@ import {
   ScrollShadows,
   DatasetTable,
 } from "@fdk-frontend/ui";
+import { Markdown } from "@fellesdatakatalog/ui";
 import { Heading, Card } from "@digdir/designsystemet-react";
 import styles from "../details-page.module.scss";
 
