@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { Fragment, useContext } from "react";
 import { Heading, Link, type TagProps, Paragraph } from "@digdir/designsystemet-react";
 import {
   Hstack,
@@ -147,9 +147,22 @@ const GeneralDetails = ({ dataset, locale, dictionary, metadataScore, profile, b
             <dt>{dictionary.details.general.type}:</dt>
             <dd>
               {dctTypes.length ? (
-                dctTypes
-                  .map((type) => printLocaleValue(locale, typeof type === "string" ? type : type.prefLabel))
-                  .join(", ")
+                dctTypes.map((type, i) => {
+                  const label = printLocaleValue(locale, typeof type === "string" ? type : type.prefLabel);
+                  const uri = typeof type === "string" ? undefined : type.uri;
+                  return (
+                    <Fragment key={`dct-type-${i}`}>
+                      {i ? ", " : null}
+                      {uri ? (
+                        <Link href={`/${locale}/search/datasets?datasetType=${encodeURIComponent(uri)}`}>
+                          {label || uri}
+                        </Link>
+                      ) : (
+                        label
+                      )}
+                    </Fragment>
+                  );
+                })
               ) : (
                 <PlaceholderText>{dictionary.details.noData}</PlaceholderText>
               )}
