@@ -73,6 +73,18 @@
   gap: 0;
 }
 
+.filterTreeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+
+  > :first-child {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
 .orgPathNested {
   padding-left: 1rem;
   border-left: 1px solid #e5e5e5;

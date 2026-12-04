@@ -73,6 +73,10 @@ const searchPage = {
       geography: "Search for geographic area",
       noResults: "No results",
     },
+    filterTree: {
+      expand: "Show subcategories",
+      collapse: "Hide subcategories",
+    },
     clearAllFilters: "Clear all filters",
     listSettings: "List settings",
     resultsPerPage: "{{count}} results per page",

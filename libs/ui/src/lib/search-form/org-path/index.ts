@@ -10,12 +10,7 @@ export {
 export { orgPathKeysToQueryParam, parseOrgPathQueryParam, buildOrgPathSearchFilter } from "./url";
 export type { OrgPathSearchFilter } from "./url";
 
-export {
-  minimizeOrgPathSelection,
-  isOrgPathSelected,
-  hasSelectedOrgPathDescendant,
-  computeNextOrgPathSelection,
-} from "./selection";
+export { minimizeOrgPathSelection, hasSelectedOrgPathDescendant, computeNextOrgPathSelection } from "./selection";
 
 export {
   getOrgPathParts,

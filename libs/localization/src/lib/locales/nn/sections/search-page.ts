@@ -73,6 +73,10 @@ const searchPage = {
       geography: "Søk etter geografisk område",
       noResults: "Ingen treff",
     },
+    filterTree: {
+      expand: "Vis underkategoriar",
+      collapse: "Skjul underkategoriar",
+    },
     clearAllFilters: "Tøm alle filter",
     listSettings: "Listeinnstillingar",
     resultsPerPage: "{{count}} treff per side",

@@ -3,12 +3,7 @@ export { MAX_LOS_THEME_DEPTH } from "./types";
 export { losThemeKeysToQueryParam, parseLosThemeQueryParam, buildLosThemeSearchFilter } from "./url";
 export type { LosThemeSearchFilter } from "./url";
 
-export {
-  minimizeLosThemeSelection,
-  isLosThemeSelected,
-  hasSelectedLosThemeDescendant,
-  computeNextLosThemeSelection,
-} from "./selection";
+export { minimizeLosThemeSelection, hasSelectedLosThemeDescendant, computeNextLosThemeSelection } from "./selection";
 
 export {
   getLosThemeParts,
