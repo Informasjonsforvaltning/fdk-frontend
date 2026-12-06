@@ -5572,7 +5572,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@zazuko/yasgui-utils@npm:^4.6.1, @zazuko/yasgui-utils@npm:^4.6.2":
+"@zazuko/yasgui-utils@npm:^4.6.2":
   version: 4.6.2
   resolution: "@zazuko/yasgui-utils@npm:4.6.2"
   dependencies:
@@ -5582,27 +5582,27 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@zazuko/yasgui@npm:4.6.1":
-  version: 4.6.1
-  resolution: "@zazuko/yasgui@npm:4.6.1"
+"@zazuko/yasgui@npm:4.6.2":
+  version: 4.6.2
+  resolution: "@zazuko/yasgui@npm:4.6.2"
   dependencies:
     "@tarekraafat/autocomplete.js": "npm:^7.2.0"
-    "@zazuko/yasgui-utils": "npm:^4.6.1"
-    "@zazuko/yasqe": "npm:^4.6.1"
-    "@zazuko/yasr": "npm:^4.6.1"
+    "@zazuko/yasgui-utils": "npm:^4.6.2"
+    "@zazuko/yasqe": "npm:^4.6.2"
+    "@zazuko/yasr": "npm:^4.6.2"
     autosuggest-highlight: "npm:^3.1.1"
     blueimp-md5: "npm:^2.12.0"
     choices.js: "npm:^9.0.1"
     dompurify: "npm:^3.2.4"
     es6-object-assign: "npm:^1.1.0"
     jsuri: "npm:^1.3.1"
-    lodash-es: "npm:^4.17.15"
+    lodash-es: "npm:^4.18.1"
     sortablejs: "npm:^1.10.2"
-  checksum: 10c0/39e723cbd9a8489d33fca78ef0c868a36848b3065002cfddc9d0d11003528f4ae02bd0e93ffe5f9039de46982eef7b2ca6d93b11e4a28ab68ccf9b4e8a766bd0
+  checksum: 10c0/7d65b2735ba928ece2148b2001e2063885dafd2cb776567459eceefdaacb73b08e0a148e463f997a89f580b71ac5f8e8794cb70256c07f3373abf8ffb110a40d
   languageName: node
   linkType: hard
 
-"@zazuko/yasqe@npm:^4.6.1, @zazuko/yasqe@npm:^4.6.2":
+"@zazuko/yasqe@npm:^4.6.2":
   version: 4.6.2
   resolution: "@zazuko/yasqe@npm:4.6.2"
   dependencies:
@@ -5614,7 +5614,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@zazuko/yasr@npm:^4.6.1":
+"@zazuko/yasr@npm:^4.6.2":
   version: 4.6.2
   resolution: "@zazuko/yasr@npm:4.6.2"
   dependencies:
@@ -8178,7 +8178,7 @@ __metadata:
     "@types/react-syntax-highlighter": "npm:^15.5.13"
     "@typescript-eslint/eslint-plugin": "npm:^8.74.0"
     "@typescript-eslint/parser": "npm:^8.74.0"
-    "@zazuko/yasgui": "npm:4.6.1"
+    "@zazuko/yasgui": "npm:4.6.2"
     babel-jest: "npm:^30.5.2"
     classnames: "npm:^2.5.1"
     eslint: "npm:^9.39.5"
