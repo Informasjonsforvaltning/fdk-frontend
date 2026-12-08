@@ -97,6 +97,11 @@ spec:
                 secretKeyRef:
                   name: commonurl
                   key: FDK_REFERENCE_DATA_BASE_URI
+            - name: STATIC_RDF_BASE_URI
+              valueFrom:
+                secretKeyRef:
+                  name: commonurl
+                  key: STATIC_RDF_HOST
             - name: DATAJEGER_EMAIL_ADDRESS
               valueFrom:
                 secretKeyRef:

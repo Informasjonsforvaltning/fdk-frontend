@@ -39,23 +39,23 @@ const storeSitemap = (profile: Profile, sitemap: string): SitemapCacheEntry => {
   return entry;
 };
 
-// Function to fetch and parse specification links
-const fetchSpecificationLinks = async (baseUrl: string): Promise<MetadataRoute.Sitemap> => {
-  const specificationPages: MetadataRoute.Sitemap = [];
+// Last specification paths that were fetched successfully. A failed fetch falls back to these,
+// so a transient error does not drop the specifications from the sitemap.
+let lastSpecificationPaths: string[] = [];
+
+const fetchSpecificationPaths = async (): Promise<string[]> => {
+  const staticRdfBaseUri = process.env.STATIC_RDF_BASE_URI;
+  if (!staticRdfBaseUri) {
+    console.warn("STATIC_RDF_BASE_URI not configured, skipping specification links");
+    return [];
+  }
 
   try {
-    const fdkBaseUri = process.env.FDK_BASE_URI;
-    if (!fdkBaseUri) {
-      console.warn("FDK_BASE_URI not configured, skipping specification links");
-      return specificationPages;
-    }
-
-    const specificationUrl = `${fdkBaseUri}/specification`;
-    const response = await fetch(specificationUrl);
+    const response = await fetch(`${staticRdfBaseUri}/specification`);
 
     if (!response.ok) {
       console.warn(`Failed to fetch specification page: ${response.status}`);
-      return specificationPages;
+      return lastSpecificationPaths;
     }
 
     const html = await response.text();
@@ -63,27 +63,34 @@ const fetchSpecificationLinks = async (baseUrl: string): Promise<MetadataRoute.S
     // Parse the HTML to extract links from the table
     // Using regex to extract href attributes from anchor tags in table rows
     const linkRegex = /<a href="specification\/([^"]+)">([^<]+)<\/a>/g;
-    let match;
+    const paths = Array.from(html.matchAll(linkRegex), ([, path]) => `specification/${path}`);
 
-    while ((match = linkRegex.exec(html)) !== null) {
-      const [, path] = match;
-      const fullPath = `specification/${path}`;
-
-      // Add entry at root level without locale prefix
-      specificationPages.push({
-        url: `${baseUrl}/${fullPath}`,
-        lastModified: new Date(),
-        changeFrequency: "monthly" as const,
-        priority: 0.5,
-      });
+    if (paths.length === 0) {
+      console.warn("Specification page contained no specification links");
+      return lastSpecificationPaths;
     }
 
-    console.log(`Added ${specificationPages.length} specification pages to sitemap`);
+    lastSpecificationPaths = paths;
+    return paths;
   } catch (error) {
     console.error("Error fetching specification links:", error);
+    return lastSpecificationPaths;
   }
+};
 
-  return specificationPages;
+// Function to fetch and parse specification links
+const fetchSpecificationLinks = async (baseUrl: string): Promise<MetadataRoute.Sitemap> => {
+  const paths = await fetchSpecificationPaths();
+
+  console.log(`Added ${paths.length} specification pages to sitemap`);
+
+  // Add entries at root level without locale prefix
+  return paths.map((path) => ({
+    url: `${baseUrl}/${path}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  }));
 };
 
 // Utility function to recursively scan content directories
