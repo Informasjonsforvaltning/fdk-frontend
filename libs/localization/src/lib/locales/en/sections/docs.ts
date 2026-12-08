@@ -26,6 +26,7 @@ const docs = {
     "/docs/finding-data/retrieve-resources": "Retrieve resources",
     "/docs/finding-data/assisted-search": "Assisted data search",
     "/docs/finding-data/access-data": "Access data",
+    "/docs/finding-data/high-value": "The «High value» label",
     "/docs/sharing-data": "Sharing data",
     "/docs/sharing-data/login-and-access": "Access and login",
     "/docs/sharing-data/about-registration": "Get started with registration",

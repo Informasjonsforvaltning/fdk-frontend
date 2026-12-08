@@ -150,7 +150,9 @@ const common = {
   highValueTag: {
     label: "Høg verdi",
     helpTextTitle: "Omgrepsforklaring",
-    helpText: "Datasettet er merkt som Høg verdi eller som Nasjonale grunndata.",
+    helpText:
+      "Datasettet inneheld opplysningar som er særleg nyttige for næringslivet, sivilsamfunnet og/eller offentleg sektor. Merket byggjer på europeiske eller nasjonale ordningar.",
+    linkText: "Les meir om merket «Høg verdi»",
   },
   unpublishedTag: {
     label: "Avpublisert",

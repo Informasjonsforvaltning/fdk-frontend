@@ -149,7 +149,9 @@ const common = {
   highValueTag: {
     label: "High value",
     helpTextTitle: "Explanation",
-    helpText: "The dataset is marked as High value or as National basic data.",
+    helpText:
+      "The dataset contains information that is particularly useful for businesses, civil society and/or the public sector. The label is based on European or national schemes.",
+    linkText: "Read more about the «High value» label",
   },
   unpublishedTag: {
     label: "Unpublished",

@@ -1,4 +1,4 @@
-import { Tag, Paragraph, type TagProps } from "@digdir/designsystemet-react";
+import { Link, Tag, Paragraph, type TagProps } from "@digdir/designsystemet-react";
 import { HelpText } from "@fellesdatakatalog/ui";
 import { type LocaleCodes, getLocalization } from "@fdk-frontend/localization";
 
@@ -31,6 +31,9 @@ const HighValueTag = ({ locale, nonInteractive, ...props }: HighValueTagProps & 
           &nbsp;
           <HelpText aria-label={dictionary.helpTextTitle}>
             <Paragraph data-size="sm">{dictionary.helpText}</Paragraph>
+            <Paragraph data-size="sm">
+              <Link href={`/${locale}/docs/finding-data/high-value`}>{dictionary.linkText}</Link>
+            </Paragraph>
           </HelpText>
         </>
       )}
