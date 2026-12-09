@@ -1,4 +1,4 @@
-import { marked } from "marked";
+import { marked, type Tokens } from "marked";
 
 const stripFrontmatter = (str: string) => str.replace(/^---[\s\S]*?---\s*/, "");
 
@@ -12,21 +12,15 @@ export type MdxHeadlineObjectNode = MdxHeadlineObject & {
 };
 
 /**
- * Extracts the text from a heading token, handling nested link tokens.
- * @param {Object} token - The heading token.
+ * Extracts the visible text from a heading token, skipping inline HTML/JSX such as <Tag>.
+ * @param {Tokens.Heading} token - The heading token.
  * @returns {string} - The extracted text.
  */
-const extractHeadingText = function (token: any) {
-  // Check if the heading token has nested tokens and if it's a link
-  if (token.tokens && token.tokens.length > 0) {
-    const linkToken = token.tokens.find((t: any) => t.type === "link");
-    if (linkToken) {
-      return linkToken.text; // Return the text of the nested link token
-    }
-  }
-  // Fallback to the heading's text if no nested link is found
-  return token.text;
-};
+const extractHeadingText = (token: Tokens.Heading): string =>
+  token.tokens
+    .filter((child) => child.type !== "html")
+    .map((child) => ("text" in child && typeof child.text === "string" ? child.text : ""))
+    .join("");
 
 /**
  * Converts a flat array of headlines into a nested structure.
@@ -70,7 +64,7 @@ const extractHeadlines = function (markdown: string) {
 
   tokens.forEach((token) => {
     if (token.type === "heading") {
-      const text = extractHeadingText(token).replace(/<[^>]+>/g, "");
+      const text = extractHeadingText(token);
       headlines.push({ level: token.depth, text });
     }
   });
