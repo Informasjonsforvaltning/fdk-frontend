@@ -70,7 +70,7 @@ const extractHeadlines = function (markdown: string) {
 
   tokens.forEach((token) => {
     if (token.type === "heading") {
-      const text = extractHeadingText(token);
+      const text = extractHeadingText(token).replace(/<[^>]+>/g, "");
       headlines.push({ level: token.depth, text });
     }
   });
