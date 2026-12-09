@@ -1,4 +1,4 @@
-import { marked, type Tokens } from "marked";
+import { marked, type Token } from "marked";
 
 const stripFrontmatter = (str: string) => str.replace(/^---[\s\S]*?---\s*/, "");
 
@@ -13,11 +13,11 @@ export type MdxHeadlineObjectNode = MdxHeadlineObject & {
 
 /**
  * Extracts the visible text from a heading token, skipping inline HTML/JSX such as <Tag>.
- * @param {Tokens.Heading} token - The heading token.
+ * @param {Object} token - The heading token.
  * @returns {string} - The extracted text.
  */
-const extractHeadingText = (token: Tokens.Heading): string =>
-  token.tokens
+const extractHeadingText = (token: { tokens?: Token[] }): string =>
+  (token.tokens ?? [])
     .filter((child) => child.type !== "html")
     .map((child) => ("text" in child && typeof child.text === "string" ? child.text : ""))
     .join("");
