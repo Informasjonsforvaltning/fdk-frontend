@@ -47,6 +47,10 @@
 
     .article {
       @include core-mixins.article();
+
+      table {
+        overflow-wrap: break-word;
+      }
     }
 
     .menuDrawer {

@@ -26,6 +26,7 @@ const docs = {
     "/docs/finding-data/retrieve-resources": "Hente ressurser",
     "/docs/finding-data/assisted-search": "Hjelp til å finne data",
     "/docs/finding-data/access-data": "Tilgang til data",
+    "/docs/finding-data/high-value": "Merket «Høy verdi»",
     "/docs/sharing-data": "Dele data",
     "/docs/sharing-data/login-and-access": "Få tilgang og logge inn",
     "/docs/sharing-data/about-registration": "Kom i gang med registrering",
