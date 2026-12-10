@@ -12,7 +12,7 @@ import {
   searchInformationModels,
 } from "@fdk-frontend/data-access/server";
 import { buildQueryString } from "../../build-query-string";
-import { getInformationModelRelationUris } from "../../../../components/details-page/information-model/information-model-relations";
+import { getInformationModelRelationUris } from "../../../../components/details-page/information-model/relations";
 import { getResourceAlternates, getResourceRobots } from "../../../../../utils/resource-seo";
 import { absoluteUrl, getSite } from "../../../../../utils/site";
 
