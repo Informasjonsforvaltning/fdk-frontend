@@ -56,7 +56,7 @@ const FilterTreeLevel = ({ tree, parentKey, depth }: FilterTreeLevelProps) => {
   if (children.length === 0) return null;
 
   return (
-    <div className={depth > 1 ? styles.orgPathNested : styles.orgPathLevel}>
+    <div className={depth > 1 ? styles.filterTreeNested : styles.filterTreeLevel}>
       {children.map(({ key, count }) => {
         const hasChildren = getVisibleChildren(tree, key, depth + 1).length > 0;
         const expanded = hasChildren && tree.isExpanded(key);
@@ -66,7 +66,7 @@ const FilterTreeLevel = ({ tree, parentKey, depth }: FilterTreeLevelProps) => {
         return (
           <div
             key={key}
-            className={styles.orgPathItem}
+            className={styles.filterTreeItem}
           >
             <div className={styles.filterTreeRow}>
               <Checkbox
