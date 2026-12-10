@@ -7,12 +7,12 @@ import { type InformationModel, type CommunityTopic, type SearchObject } from "@
 import { printLocaleValue } from "@fdk-frontend/utils";
 import { Badge, Breadcrumbs, ScrollShadows, OrgButton, TagList, TagLink, UnpublishedTag } from "@fdk-frontend/ui";
 import { Heading, Tabs, TabsList, TabsTab, TabsPanel, Tag } from "@digdir/designsystemet-react";
-import MetadataTab from "../metadata-tab";
-import CommunityTab from "../community-tab";
-import InformationModelDetailsTab from "./information-model-details-tab";
-import InformationModelOverviewTab from "./information-model-overview-tab";
-import styles from "../details-page.module.scss";
-import headerStyles from "../dataset-header/dataset-header.module.scss";
+import MetadataTab from "../shared/metadata-tab";
+import CommunityTab from "../shared/community-tab";
+import InformationModelDetailsTab from "./details-tab";
+import InformationModelOverviewTab from "./overview-tab";
+import styles from "../page.module.scss";
+import headerStyles from "../shared/header.module.scss";
 
 export type InformationModelDetailsPageType = {
   baseUri: string;

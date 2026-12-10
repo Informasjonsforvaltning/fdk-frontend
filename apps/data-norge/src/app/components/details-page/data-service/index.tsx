@@ -18,12 +18,12 @@ import {
   UnpublishedTag,
 } from "@fdk-frontend/ui";
 import { Heading, Tabs, TabsList, TabsTab, TabsPanel } from "@digdir/designsystemet-react";
-import MetadataTab from "../metadata-tab";
-import CommunityTab from "../community-tab";
-import DataServiceDetailsTab from "./data-service-details-tab";
-import DataServiceOverviewTab from "./data-service-overview-tab";
-import styles from "../details-page.module.scss";
-import headerStyles from "../dataset-header/dataset-header.module.scss";
+import MetadataTab from "../shared/metadata-tab";
+import CommunityTab from "../shared/community-tab";
+import DataServiceDetailsTab from "./details-tab";
+import DataServiceOverviewTab from "./overview-tab";
+import styles from "../page.module.scss";
+import headerStyles from "../shared/header.module.scss";
 
 export type DataServiceDetailsPageType = {
   baseUri: string;

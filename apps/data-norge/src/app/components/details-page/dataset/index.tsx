@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { type Localization, type LocaleCodes } from "@fdk-frontend/localization";
-import DatasetStructuredData from "../../structured-data/dataset-structured-data";
+import DatasetStructuredData from "./structured-data";
 import {
   type DatasetWithIdentifier,
   type DataService,
@@ -12,27 +12,16 @@ import {
 } from "@fellesdatakatalog/types";
 import { type PopulatedDatasetReference, type Profile } from "@fdk-frontend/types";
 import { sumArrayLengths, printLocaleValue } from "@fdk-frontend/utils";
-import {
-  Badge,
-  Breadcrumbs,
-  BrandDivider,
-  Article,
-  ScrollShadows,
-  ExpandableContent,
-  PlaceholderBox,
-  DatasetTable,
-  ResourceNotAvailableNotice,
-  ExternalLink,
-} from "@fdk-frontend/ui";
-import { Markdown } from "@fellesdatakatalog/ui";
+import { Badge, Breadcrumbs, ScrollShadows, ResourceNotAvailableNotice } from "@fdk-frontend/ui";
 import { accessRequestWhiteList } from "@fdk-frontend/utils/access-request";
-import { Card, Heading, Tabs, TabsList, TabsTab, TabsPanel } from "@digdir/designsystemet-react";
-import Distributions from "../distributions";
-import DatasetDetailsTab from "../details-tab";
-import MetadataTab from "../metadata-tab";
-import CommunityTab from "../community-tab";
-import DatasetHeader from "../dataset-header";
-import styles from "../details-page.module.scss";
+import { Tabs, TabsList, TabsTab, TabsPanel } from "@digdir/designsystemet-react";
+import Distributions from "./distributions";
+import DatasetOverviewTab from "./overview-tab";
+import DatasetDetailsTab from "./details-tab";
+import MetadataTab from "../shared/metadata-tab";
+import CommunityTab from "../shared/community-tab";
+import DatasetHeader from "./header";
+import styles from "../page.module.scss";
 
 export type DatasetDetailsPageType = {
   baseUri: string;
@@ -170,104 +159,20 @@ export default function DatasetDetailsPage({
             className={styles.tabPanel}
             value="overview"
           >
-            <section className={styles.section}>
-              <Heading
-                level={2}
-                data-size="xs"
-              >
-                {dictionaries.detailsPage.overview.description.title}
-              </Heading>
-              {resource.description ? (
-                <Card>
-                  <ExpandableContent>
-                    <Article>
-                      <Markdown
-                        locale={locale}
-                        components={{
-                          a: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
-                            <ExternalLink
-                              {...props}
-                              locale={locale}
-                              gateway
-                            />
-                          ),
-                        }}
-                      >
-                        {printLocaleValue(locale, resource.description)}
-                      </Markdown>
-                    </Article>
-                  </ExpandableContent>
-                </Card>
-              ) : (
-                <PlaceholderBox>{dictionaries.detailsPage.overview.description.placeholder}</PlaceholderBox>
-              )}
-            </section>
-            <section className={styles.section}>
-              {!isAvailable && accessRequestDemo ? (
-                <ResourceNotAvailableNotice
-                  kind="datasets"
-                  id={resource.id}
-                  dictionary={dictionaries.detailsPage}
-                  locale={locale}
-                />
-              ) : (
-                <Distributions
-                  datasets={resource.distribution}
-                  exampleData={resource.sample}
-                  apis={apis}
-                  locale={locale}
-                  dictionaries={dictionaries}
-                  isRelatedToTransportportal={resource?.isRelatedToTransportportal}
-                  resolvedDistributionDataServices={resolvedDistributionDataServices}
-                  resolvedDistributionInformationModels={resolvedDistributionInformationModels}
-                  profile={profile}
-                  baseUri={baseUri}
-                />
-              )}
-            </section>
-            {((internalRelatedDatasets && internalRelatedDatasets.length > 0) ||
-              (similarDatasets && similarDatasets.length > 0)) && <BrandDivider className={styles.divider} />}
-            {internalRelatedDatasets && internalRelatedDatasets.length > 0 && (
-              <section
-                className={styles.section}
-                style={{ marginBottom: "3rem" }}
-              >
-                <Heading
-                  level={2}
-                  data-size="xs"
-                >
-                  {dictionaries.detailsPage.internalRelations}
-                </Heading>
-                <ScrollShadows>
-                  <DatasetTable
-                    datasets={internalRelatedDatasets}
-                    locale={locale}
-                    dictionary={dictionaries.detailsPage}
-                    profile={profile}
-                    baseUri={baseUri}
-                  />
-                </ScrollShadows>
-              </section>
-            )}
-            {similarDatasets && similarDatasets.length > 0 && (
-              <section className={styles.section}>
-                <Heading
-                  level={2}
-                  data-size="xs"
-                >
-                  {dictionaries.detailsPage.similarDatasets}
-                </Heading>
-                <ScrollShadows>
-                  <DatasetTable
-                    datasets={similarDatasets}
-                    locale={locale}
-                    dictionary={dictionaries.detailsPage}
-                    profile={profile}
-                    baseUri={baseUri}
-                  />
-                </ScrollShadows>
-              </section>
-            )}
+            <DatasetOverviewTab
+              resource={resource}
+              apis={apis}
+              similarDatasets={similarDatasets}
+              internalRelatedDatasets={internalRelatedDatasets}
+              locale={locale}
+              dictionaries={dictionaries}
+              resolvedDistributionDataServices={resolvedDistributionDataServices}
+              resolvedDistributionInformationModels={resolvedDistributionInformationModels}
+              profile={profile}
+              baseUri={baseUri}
+              isAvailable={isAvailable}
+              accessRequestDemo={accessRequestDemo}
+            />
           </TabsPanel>
           <TabsPanel
             className={styles.tabPanel}
