@@ -77,6 +77,7 @@ const FilterTreeLevel = ({ tree, parentKey, depth }: FilterTreeLevelProps) => {
               />
               {hasChildren && (
                 <Button
+                  className={styles.filterTreeToggle}
                   variant="tertiary"
                   data-size="sm"
                   icon

@@ -74,18 +74,21 @@
 }
 
 .filterTreeRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+  position: relative;
 
-  > :first-child {
-    flex: 1;
-    min-width: 0;
+  &:has(.filterTreeToggle) {
+    label {
+      padding-right: 2.5rem;
+    }
   }
+}
+
+.filterTreeToggle {
+  position: absolute;
+  top: 0;
+  right: 0;
 }
 
 .orgPathNested {
   padding-left: 1rem;
-  border-left: 1px solid #e5e5e5;
 }
