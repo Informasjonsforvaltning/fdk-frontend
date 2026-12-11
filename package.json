@@ -122,7 +122,7 @@
     "leaflet": "^1.9.4",
     "marked": "^18.4.0",
     "mime-types": "^3.0.2",
-    "next": "^16.4.6",
+    "next": "^16.5.0",
     "next-mdx-remote": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
