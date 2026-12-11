@@ -115,7 +115,7 @@
     "@navikt/aksel-icons": "^7.40.0",
     "@next/mdx": "16.4.6",
     "@types/react-syntax-highlighter": "^15.5.13",
-    "@zazuko/yasgui": "4.6.1",
+    "@zazuko/yasgui": "4.6.2",
     "classnames": "^2.5.1",
     "framer-motion": "^14.14.0",
     "jsonld": "^9.0.0",
