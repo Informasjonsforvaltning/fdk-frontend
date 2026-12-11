@@ -63,17 +63,32 @@
   }
 }
 
-.orgPathLevel {
+.filterTreeLevel {
   gap: 0;
 }
 
-.orgPathItem {
+.filterTreeItem {
   display: flex;
   flex-direction: column;
   gap: 0;
 }
 
-.orgPathNested {
+.filterTreeRow {
+  position: relative;
+
+  &:has(.filterTreeToggle) {
+    label {
+      padding-right: 2.5rem;
+    }
+  }
+}
+
+.filterTreeToggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.filterTreeNested {
   padding-left: 1rem;
-  border-left: 1px solid #e5e5e5;
 }
