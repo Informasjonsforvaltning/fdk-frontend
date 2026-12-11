@@ -150,7 +150,7 @@
     "@nx/storybook": "24.1.0",
     "@nx/vite": "24.1.0",
     "@playwright/test": "^1.65.2",
-    "@storybook/addon-docs": "10.6.10",
+    "@storybook/addon-docs": "11.0.2",
     "@storybook/react-vite": "10.6.10",
     "@swc-node/register": "^1.12.1",
     "@swc/core": "^1.16.22",
