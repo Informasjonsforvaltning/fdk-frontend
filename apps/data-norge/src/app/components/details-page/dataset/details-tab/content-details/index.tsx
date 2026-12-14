@@ -18,6 +18,12 @@ const ContentDetails = ({
 }: DatasetDetailsProps) => {
   const { showEmptyRows } = useContext(DatasetDetailsTabContext);
   const qualityAnnotations = getQualityAnnotations(dataset, locale, dictionary);
+  const provenanceLabels = [
+    ...(dataset.provenance ? [printLocaleValue(locale, dataset.provenance.prefLabel)] : []),
+    ...(dataset.wasGeneratedBy ?? []).map(
+      (activity) => printLocaleValue(locale, activity.prefLabel) || activity.code || activity.uri,
+    ),
+  ].filter(Boolean);
 
   return (
     <section>
@@ -67,12 +73,12 @@ const ContentDetails = ({
             </dd>
           </>
         )}
-        {!dataset.provenance && !showEmptyRows ? null : (
+        {!provenanceLabels.length && !showEmptyRows ? null : (
           <>
             <dt>{dictionary.details.content.provenance}:</dt>
             <dd>
-              {dataset.provenance ? (
-                printLocaleValue(locale, dataset.provenance.prefLabel)
+              {provenanceLabels.length ? (
+                provenanceLabels.join(", ")
               ) : (
                 <PlaceholderText>{dictionary.details.noData}</PlaceholderText>
               )}

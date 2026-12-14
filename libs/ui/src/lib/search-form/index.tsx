@@ -44,7 +44,7 @@ import { useLosThemeLabels } from "./theme/los-theme/use-los-theme-labels";
 import { getAccessRightsLabels } from "./access/labels";
 import { useAccessRightsLabels } from "../access-rights/use-access-rights-labels";
 import { formatLabel } from "./format/labels";
-import { getProvenanceLabels } from "./provenance/labels";
+import { useProvenanceLabels } from "./provenance/use-provenance-labels";
 import { getDcatProfileLabels } from "./dcat-profile/labels";
 import { useDatasetTypeLabels } from "./dataset-type/use-dataset-type-labels";
 import { useOrgPathLabels } from "./org-path/use-org-path-labels";
@@ -186,7 +186,7 @@ const SearchForm = ({
     () => getAccessRightsLabels(dict.searchForm.accessFilter, accessReferenceLabels),
     [dict.searchForm.accessFilter, accessReferenceLabels],
   );
-  const provenanceLabels = getProvenanceLabels(dict.searchForm.provenanceFilter);
+  const provenanceLabels = useProvenanceLabels(locale);
   const dcatProfileLabels = getDcatProfileLabels(dict.searchForm.dcatProfileFilter);
   const datasetTypeLabels = useDatasetTypeLabels(locale);
   const publishedDict = dict.searchForm.publishedFilter;

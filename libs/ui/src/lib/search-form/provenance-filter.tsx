@@ -2,10 +2,10 @@
 
 import { useMemo } from "react";
 import { CheckboxGroup } from "@fellesdatakatalog/ui";
-import { getLocalization, type LocaleCodes } from "@fdk-frontend/localization";
+import { type LocaleCodes } from "@fdk-frontend/localization";
 
 import { buildProvenanceFilterOptions, shouldShowProvenanceFilter } from "./provenance";
-import { getProvenanceLabels } from "./provenance/labels";
+import { useProvenanceLabels } from "./provenance/use-provenance-labels";
 import { enrichAggregationWithSelection } from "./enrich-aggregation";
 import { type AggregationKeyCount } from "./types";
 import { useSyncedProvenanceSelection } from "./provenance/use-synced-selection";
@@ -19,7 +19,7 @@ export type ProvenanceFilterProps = {
 
 const ProvenanceFilter = ({ locale = "nb", aggregation = [], value, onChange }: ProvenanceFilterProps) => {
   const { checkboxValue, checkboxKey, onChange: handleChange } = useSyncedProvenanceSelection(value, onChange);
-  const labels = getProvenanceLabels(getLocalization(locale).searchPage.searchForm.provenanceFilter);
+  const labels = useProvenanceLabels(locale);
   const displayAggregation = useMemo(
     () => enrichAggregationWithSelection(aggregation, checkboxValue),
     [aggregation, checkboxValue],

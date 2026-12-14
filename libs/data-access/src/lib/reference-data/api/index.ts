@@ -248,6 +248,42 @@ export const getDatasetTypes = async (): Promise<DatasetTypesResponse> => {
   return { datasetTypes: [...highValueDatasetTypes, ...euDatasetTypes] };
 };
 
+export type ProvenanceActivityType = {
+  uri: string;
+  code: string;
+  label: Partial<TextLanguage>;
+};
+
+export type ProvenanceActivityTypesResponse = {
+  provenanceActivityTypes: ProvenanceActivityType[];
+};
+
+const parseProvenanceActivityTypesResponse = (value: unknown): ProvenanceActivityTypesResponse => {
+  if (!isRecord(value) || !Array.isArray(value.provenanceActivityTypes)) return { provenanceActivityTypes: [] };
+
+  return {
+    provenanceActivityTypes: value.provenanceActivityTypes.flatMap((entry: unknown) =>
+      isRecord(entry) && typeof entry.uri === "string" && typeof entry.code === "string"
+        ? [{ uri: entry.uri, code: entry.code, label: parseTextLanguage(entry.label) }]
+        : [],
+    ),
+  };
+};
+
+export const getProvenanceActivityTypes = async (): Promise<ProvenanceActivityTypesResponse> => {
+  const response = await fetch(`${REFERENCE_DATA_BASE_URI}/reference-data/digdir/provenance-activity-types`, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+    },
+    next: { revalidate: 3600 },
+  });
+
+  if (!response.ok) throw new Error("Failed to fetch provenance activity types");
+
+  return parseProvenanceActivityTypesResponse(await response.json());
+};
+
 export type AccessRight = {
   uri: string;
   code: string;
