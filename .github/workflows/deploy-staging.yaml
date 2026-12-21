@@ -125,7 +125,6 @@ jobs:
       gh_environment: staging
       monorepo_app: true
       cluster: digdir-fdk-dev
-      workload_identity: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       WIF_PROVIDER: ${{ secrets.DIGDIR_FDK_DEV_WIF_PROVIDER }}

@@ -123,7 +123,6 @@ jobs:
       gh_environment: prod
       monorepo_app: true
       cluster: digdir-fdk-prod
-      workload_identity: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       WIF_PROVIDER: ${{ secrets.DIGDIR_FDK_PROD_WIF_PROVIDER }}
@@ -143,7 +142,6 @@ jobs:
       gh_environment: demo
       monorepo_app: true
       cluster: digdir-fdk-dev
-      workload_identity: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       WIF_PROVIDER: ${{ secrets.DIGDIR_FDK_DEV_WIF_PROVIDER }}
