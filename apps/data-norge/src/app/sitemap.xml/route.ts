@@ -2,7 +2,12 @@ import { NextResponse } from "next/server";
 import { MetadataRoute } from "next";
 import { LanguageCodes, type TextLanguage } from "@fellesdatakatalog/types";
 import { i18n } from "@fdk-frontend/localization";
-import { getAllDatasets, getAllServices, searchEntitiesByPath } from "@fdk-frontend/data-access/server";
+import {
+  getAllDatasets,
+  getAllDataServices,
+  getAllServices,
+  searchEntitiesByPath,
+} from "@fdk-frontend/data-access/server";
 import { readdir, stat } from "fs/promises";
 import { join } from "path";
 import { getSlug } from "@fdk-frontend/utils";
@@ -302,18 +307,25 @@ const generateSitemapEntries = async (site: Site): Promise<MetadataRoute.Sitemap
     return generateTransportportalSitemapEntries(baseUrl);
   }
 
-  // Fetch all datasets and services with pagination - using a more efficient approach
+  // Fetch all datasets, data services and services with pagination - using a more efficient approach
   const allDatasets: any[] = [];
+  const allDataServices: any[] = [];
   const allServices: any[] = [];
   const size = 1000;
 
   // First, get the first page (page 0) to determine total count
-  const [datasets, services] = await Promise.all([getAllDatasets(0, size), getAllServices(0, size)]);
+  const [datasets, dataServices, services] = await Promise.all([
+    getAllDatasets(0, size),
+    getAllDataServices(0, size),
+    getAllServices(0, size),
+  ]);
   const datasetsTotalPages = datasets.page.totalPages || 0;
+  const dataServicesTotalPages = dataServices.page.totalPages || 0;
   const servicesTotalPages = services.page.totalPages || 0;
 
   // Add first page results
   allDatasets.push(...(datasets.hits || []));
+  allDataServices.push(...(dataServices.hits || []));
   allServices.push(...(services.hits || []));
 
   // Process remaining pages sequentially
@@ -324,6 +336,20 @@ const generateSitemapEntries = async (site: Site): Promise<MetadataRoute.Sitemap
         const result = await getAllDatasets(page, size);
         allDatasets.push(...(result.hits || []));
         console.log(`Processed dataset page ${page}/${datasetsTotalPages - 1}`);
+      } catch (error) {
+        console.error(`Failed to fetch page ${page}:`, error);
+        // Continue with other pages
+      }
+    }
+  }
+
+  if (dataServicesTotalPages > 1) {
+    for (let page = 1; page < dataServicesTotalPages; page++) {
+      try {
+        // eslint-disable-next-line no-await-in-loop
+        const result = await getAllDataServices(page, size);
+        allDataServices.push(...(result.hits || []));
+        console.log(`Processed data service page ${page}/${dataServicesTotalPages - 1}`);
       } catch (error) {
         console.error(`Failed to fetch page ${page}:`, error);
         // Continue with other pages
@@ -455,6 +481,20 @@ const generateSitemapEntries = async (site: Site): Promise<MetadataRoute.Sitemap
     });
   });
 
+  // Generate data service pages for all supported locales
+  const dataServicePages = allDataServices.flatMap((dataService: any) => {
+    const lastModified = dataService.metadata?.modified ? new Date(dataService.metadata.modified) : new Date();
+    return i18n.locales.map((locale) => {
+      const slug = getSlug(dataService, locale.code);
+      return {
+        url: `${baseUrl}/${locale.code}/data-services/${dataService.id}/${slug}`,
+        lastModified,
+        changeFrequency: "weekly" as const,
+        priority: 0.6,
+      };
+    });
+  });
+
   // Generate service pages for all supported locales
   const servicePages = allServices.flatMap((service: any) => {
     const lastModified = service.harvest?.modified ? new Date(service.harvest.modified) : new Date();
@@ -469,7 +509,14 @@ const generateSitemapEntries = async (site: Site): Promise<MetadataRoute.Sitemap
     });
   });
 
-  return [...coreStaticPages, ...contentPages, ...specificationPages, ...datasetPages, ...servicePages];
+  return [
+    ...coreStaticPages,
+    ...contentPages,
+    ...specificationPages,
+    ...datasetPages,
+    ...dataServicePages,
+    ...servicePages,
+  ];
 };
 
 // Export the sitemap generation function for use in route handler
