@@ -186,6 +186,15 @@ export const getAllDatasets = async (page = 1, size = 1000) => {
   });
 };
 
+export const getAllDataServices = async (page = 1, size = 1000) => {
+  return await searchApi("/search/data-services", {
+    pagination: {
+      size,
+      page,
+    },
+  });
+};
+
 export const getAllServices = async (page = 1, size = 1000) => {
   return await searchApi("/search/services", {
     pagination: {
